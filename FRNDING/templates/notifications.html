@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Notifications | FRNDING{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <div class="form-icon">🔔</div>
+    <h1>Notifications</h1>
+    <p class="form-subtitle">All the little moments happening in your universe. 💗</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="secondary-btn">
+            Mark all as read ✓
+        </button>
+    </form>
+
+    {% for notification in notifications %}
+        <div class="request-item">
+            <div>
+                <strong>@{{ notification.actor.username }}</strong>
+                <p>{{ notification.message }}</p>
+                <small>{{ notification.created_at|date:"M d, Y · g:i A" }}</small>
+            </div>
+
+            {% if not notification.is_read %}
+                <span class="memory-vibe">New</span>
+            {% endif %}
+
+            {% if notification.target_url %}
+                <a href="{{ notification.target_url }}">View ✦</a>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p class="muted">No notifications yet. Your universe is peaceful! 🌙</p>
+    {% endfor %}
+</section>
+{% endblock %}

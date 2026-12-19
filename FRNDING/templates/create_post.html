@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Post | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <div class="form-icon">✦</div>
+
+    <h1>Share a moment</h1>
+    <p class="form-subtitle">
+        There's a little space in the universe for your story.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-field">
+                {{ field.label_tag }}
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text|safe }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <!-- POLL CREATION -->
+
+        <div class="poll-create-section">
+
+            <h3>📊 Create a Poll</h3>
+
+            <p class="form-subtitle">
+                Ask your people a question!
+            </p>
+
+            <div class="form-field">
+                <label for="poll_question">Poll Question</label>
+                <input
+                    type="text"
+                    name="poll_question"
+                    id="poll_question"
+                    maxlength="300"
+                    placeholder="What would you like to ask?"
+                >
+            </div>
+
+            <div class="form-field">
+                <label>Poll Options (at least 2)</label>
+
+                <input
+                    type="text"
+                    name="poll_options"
+                    placeholder="Option 1"
+                    maxlength="150"
+                >
+
+                <input
+                    type="text"
+                    name="poll_options"
+                    placeholder="Option 2"
+                    maxlength="150"
+                >
+
+                <input
+                    type="text"
+                    name="poll_options"
+                    placeholder="Option 3 (optional)"
+                    maxlength="150"
+                >
+
+                <input
+                    type="text"
+                    name="poll_options"
+                    placeholder="Option 4 (optional)"
+                    maxlength="150"
+                >
+            </div>
+
+        </div>
+
+        <button type="submit" class="primary-btn full-btn">
+            Share with your universe ✦
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

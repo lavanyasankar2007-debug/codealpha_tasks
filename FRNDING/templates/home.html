@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}FRNDING | Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">YOUR SPACE. YOUR PEOPLE.</span>
+
+        <h1>Find your people.<br>
+            <span>Share your moments.</span>
+        </h1>
+
+        <p>
+            A little space to connect, express yourself,
+            share memories and stay close to the people who matter.
+        </p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'feed' %}" class="primary-btn">
+                Explore your feed →
+            </a>
+        {% else %}
+            <a href="{% url 'register' %}" class="primary-btn">
+                Join FRNDING ♡
+            </a>
+
+            <a href="{% url 'login' %}" class="secondary-btn">
+                Already a member? Login
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="hero-art">
+        <div class="floating-card card-one">♡ Share moments</div>
+        <div class="floating-card card-two">✿ Make connections</div>
+        <div class="hero-symbol">✦</div>
+    </div>
+</section>
+
+<section class="section-heading">
+    <h2>Little moments, shared together.</h2>
+    <p>Discover public posts from the FRNDING community.</p>
+</section>
+
+<div class="post-grid">
+    {% for post in posts %}
+        <article class="post-card">
+            <div class="post-author">
+                <strong>@{{ post.author.username }}</strong>
+                <small>{{ post.created_at|date:"M d, Y" }}</small>
+            </div>
+
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="Post image" class="post-image">
+            {% endif %}
+
+            <div class="post-content">
+                {% if post.vibe %}
+                    <span class="vibe-tag">{{ post.get_vibe_display }}</span>
+                {% endif %}
+                <p>{{ post.caption }}</p>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <span>♡</span>
+            <h3>Your community is waiting!</h3>
+            <p>Public posts will appear here once people start sharing.</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

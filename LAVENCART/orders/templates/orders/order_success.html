@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LAVENCART | Order Confirmed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #FFF8F5;
+            text-align: center;
+            padding: 60px 20px;
+            color: #444;
+        }
+
+        .card {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px #eadedb;
+        }
+
+        h1 {
+            color: #FF75A8;
+        }
+
+        .success {
+            font-size: 65px;
+        }
+
+        .order-id {
+            background: #FFF0F5;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        a {
+            display: inline-block;
+            background: #FF75A8;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+
+        <div class="success">🎉</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with LAVENCART!</p>
+
+        <div class="order-id">
+            <h3>Order #{{ order.customer_order_number }}</h3>
+            <p>Customer: {{ order.customer_name }}</p>
+            <p>Total Amount: ₹{{ order.total_amount }}</p>
+        </div>
+
+        <p>Your wonderful finds are on their way!</p>
+
+        <a href="/">Continue Shopping 🛍️</a>
+
+    </div>
+</body>
+</html>

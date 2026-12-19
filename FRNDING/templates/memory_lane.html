@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Memory Lane | FRNDING{% endblock %}
+
+{% block content %}
+<section class="memory-page">
+
+    <header class="memory-header">
+        <span class="memory-icon">✦</span>
+        <h1>Memory Lane</h1>
+        <p>Your little universe of unforgettable moments. 💗</p>
+    </header>
+
+    {% if on_this_day %}
+    <section class="memory-feature">
+        <h2>✨ On This Day</h2>
+        <p>Look what you shared on this day in the past!</p>
+
+        <div class="memory-grid">
+            {% for post in on_this_day %}
+            <article class="memory-card">
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="Memory">
+                {% endif %}
+                <div class="memory-card-content">
+                    <span class="memory-date">
+                        {{ post.created_at|date:"F d, Y" }}
+                    </span>
+                    <p>{{ post.caption|default:"A little moment worth remembering." }}</p>
+                    {% if post.vibe %}
+                        <span class="memory-vibe">{{ post.get_vibe_display }}</span>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="memory-timeline">
+        <h2>🌷 Your Memories</h2>
+        <p>Every little moment has a place here.</p>
+
+        {% regroup memories by created_at|date:"F Y" as memory_months %}
+
+        {% for month in memory_months %}
+            <div class="memory-month">
+                <h3>✦ {{ month.grouper }}</h3>
+
+                <div class="memory-grid">
+                    {% for post in month.list %}
+                    <article class="memory-card">
+                        {% if post.image %}
+                            <img src="{{ post.image.url }}" alt="Your memory">
+                        {% endif %}
+
+                        <div class="memory-card-content">
+                            <span class="memory-date">
+                                {{ post.created_at|date:"M d, Y · g:i A" }}
+                            </span>
+
+                            <p>{{ post.caption|default:"A little moment worth remembering." }}</p>
+
+                            {% if post.vibe %}
+                                <span class="memory-vibe">
+                                    {{ post.get_vibe_display }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="memory-empty">
+                <span>🌙</span>
+                <h3>Your story begins here</h3>
+                <p>Create your first post and watch your memories grow.</p>
+                <a href="{% url 'create_post' %}">Share a moment ✦</a>
+            </div>
+        {% endfor %}
+    </section>
+
+</section>
+{% endblock %}

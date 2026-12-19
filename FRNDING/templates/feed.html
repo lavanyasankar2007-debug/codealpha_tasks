@@ -1,0 +1,271 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Your Feed | FRNDING{% endblock %}
+
+{% block content %}
+
+<section class="feed-heading">
+    <div>
+        <span class="eyebrow">YOUR LITTLE UNIVERSE ✦</span>
+        <h1>Your Feed</h1>
+        <p>See what's happening among your people.</p>
+    </div>
+
+    <a href="{% url 'create_post' %}" class="primary-btn">
+        + Create Post
+    </a>
+</section>
+
+<div class="feed-container">
+
+    {% for post in posts %}
+    <article class="feed-post" id="post-{{ post.id }}">
+
+        <div class="feed-author">
+            <a href="{% url 'profile' post.author.username %}">
+                ✦ @{{ post.author.username }}
+            </a>
+            <small>{{ post.created_at|date:"M d, Y · g:i A" }}</small>
+        </div>
+
+        {% if post.vibe %}
+            <span class="vibe-tag">{{ post.get_vibe_display }}</span>
+        {% endif %}
+
+        {% if post.caption %}
+            <p class="feed-caption">{{ post.caption }}</p>
+        {% endif %}
+
+        {% if post.image %}
+            <img src="{{ post.image.url }}"
+                 alt="Post image"
+                 class="feed-image">
+        {% endif %}
+
+{% if post.poll_data %}
+    <div class="feed-poll">
+
+        <h3>📊 {{ post.poll_data.question }}</h3>
+
+        <p class="poll-vote-count">
+            {{ post.poll_data.total_votes }} votes
+        </p>
+
+        {% for option in post.poll_data.options %}
+
+            <form method="POST"
+                  action="{% url 'vote_poll' post.poll_data.id %}"
+                  class="poll-option-form">
+                {% csrf_token %}
+
+                <button type="submit"
+                        name="option"
+                        value="{{ option.id }}"
+                        class="poll-option {% if option.selected %}poll-option-selected{% endif %}"
+                        {% if post.poll_data.has_voted %}disabled{% endif %}>
+
+                    <span>{{ option.text }}</span>
+
+                    {% if post.poll_data.has_voted %}
+                        <span>{{ option.count }} votes</span>
+                    {% endif %}
+
+                </button>
+            </form>
+
+        {% endfor %}
+
+        {% if post.poll_data.has_voted %}
+            <p class="poll-thanks">✦ Thanks for voting!</p>
+        {% endif %}
+
+    </div>
+{% endif %}
+
+        <div class="feed-footer">
+            <span>♡ {{ post.likes.count }} likes</span>
+            <span>💬 {{ post.comments.count }} comments</span>
+            <span>✦ {{ post.ripple_entries.count }} ripples</span>
+        </div>
+        {% if post.likes.exists %}
+            <div class="liked-by">
+                <span>♥ Liked by </span>
+
+                {% for like in post.likes.all %}
+                    <a href="{% url 'profile' like.user.username %}">
+                        @{{ like.user.username }}
+                    </a>{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+<div class="interaction-buttons">
+
+    <!-- LIKE -->
+    <form method="POST"
+          action="{% url 'toggle_like' post.id %}">
+        {% csrf_token %}
+        <button type="submit" class="action-btn">
+            {% if post.user_has_liked %}
+                ♥ Liked
+            {% else %}
+                ♡ Like
+            {% endif %}
+        </button>
+    </form>
+
+    <!-- COMMENT -->
+    <a href="#comments-{{ post.id }}" class="action-btn">
+        💬 Comment
+    </a>
+
+    <!-- RIPPLE -->
+
+    {% if post.can_ripple %}
+        <form method="POST"
+              action="{% url 'toggle_ripple' post.id %}">
+            {% csrf_token %}
+            <button type="submit" class="action-btn">
+                {% if post.user_has_rippled %}
+                    ↩ Rippled
+                {% else %}
+                    ↗ Ripple
+                {% endif %}
+            </button>
+        </form>
+    {% endif %}
+
+    <!-- KEEPS -->
+    <form method="POST"
+          action="{% url 'toggle_keep' post.id %}">
+        {% csrf_token %}
+        <button type="submit" class="action-btn">
+            {% if post.user_has_saved %}
+                ★ Kept
+            {% else %}
+                ☆ Keeps
+            {% endif %}
+        </button>
+    </form>
+
+    <!-- EMOJI REACTIONS -->
+    <div class="reaction-list">
+
+        {% for reaction in post.reaction_summary %}
+
+            <form method="POST"
+                  action="{% url 'toggle_reaction' post.id %}">
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="reaction"
+                       value="{{ reaction.code }}">
+
+                <button type="submit"
+                        class="action-btn reaction-btn {% if reaction.selected %}reaction-selected{% endif %}"
+                        title="{{ reaction.code }}">
+
+                    {{ reaction.emoji }}
+
+                    {% if reaction.count > 0 %}
+                        {{ reaction.count }}
+                    {% endif %}
+
+                </button>
+            </form>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- RIPPLE INFORMATION -->
+{% if post.ripplers %}
+    <div class="ripple-info">
+        ✦ Recently rippled by:
+
+        {% for ripple in post.ripplers %}
+            @{{ ripple.user.username }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+
+    </div>
+{% endif %}
+
+
+
+
+
+
+        <div class="comments-section" id="comments-{{ post.id }}">
+            <h4>Comments ✦</h4>
+
+            {% for comment in post.comments.all %}
+                <div class="comment-item">
+                    <div>
+                        <a href="{% url 'profile' comment.user.username %}">
+    <strong>@{{ comment.user.username }}</strong>
+</a>
+                        <p>{{ comment.content }}</p>
+                    </div>
+
+                    {% if comment.user == user %}
+                    <form method="POST"
+                          action="{% url 'delete_comment' comment.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="comment-delete">
+                            Delete
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p class="muted">Be the first to comment!</p>
+            {% endfor %}
+
+            <form method="POST"
+      action="{% url 'add_comment' post.id %}"
+      class="comment-form">
+    {% csrf_token %}
+
+    <span class="comment-star">✦</span>
+
+    <textarea
+        name="content"
+        maxlength="500"
+        rows="1"
+        placeholder="Share a little kindness..."
+        required></textarea>
+
+    <button type="submit">Send ✦</button>
+</form>
+        </div>
+
+        {% if post.author == user %}
+            <form method="POST"
+                  action="{% url 'delete_post' post.id %}"
+                  onsubmit="return confirm('Delete this post?');">
+                {% csrf_token %}
+                <button type="submit" class="delete-btn">
+                    Delete Post
+                </button>
+            </form>
+        {% endif %}
+
+    </article>
+
+    {% empty %}
+        <div class="empty-state">
+            <span>✦</span>
+            <h3>Your feed is waiting for its first star!</h3>
+            <p>Create a post and share your first moment.</p>
+            <a href="{% url 'create_post' %}" class="primary-btn">
+                Create your first post
+            </a>
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

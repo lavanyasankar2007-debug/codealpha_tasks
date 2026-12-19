@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart | LAVENCART</title>
+    <style>
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background: #FFF8F5;
+            color: #513B4A;
+            margin: 0;
+            padding: 35px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #B83F78;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .item {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(200,120,160,0.1);
+        }
+
+        .total {
+            background: #FFD166;
+            padding: 20px;
+            border-radius: 18px;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        a {
+            color: #E84F91;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .shop, .checkout-btn {
+            display: inline-block;
+            background: #FF75A8;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #B9A0F5;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .remove {
+            background: #FF987A;
+        }
+
+        .checkout-btn:hover, .shop:hover {
+            background: #E84F91;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🛒 My Shopping Cart</h1>
+
+    <div class="container">
+
+        {% if items %}
+
+            {% for item in items %}
+                <div class="item">
+                    <h3>{{ item.product.name }}</h3>
+
+                    <p>Price: ₹{{ item.product.price }}</p>
+                    <p>Quantity: {{ item.quantity }}</p>
+                    <p>Subtotal: ₹{{ item.subtotal }}</p>
+
+                    <form method="POST" action="{% url 'update_cart' item.product.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="decrease">➖</button>
+                        <button type="submit" name="action" value="increase">➕</button>
+                    </form>
+
+                    <form method="POST" action="{% url 'remove_from_cart' item.product.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="remove">🗑️ Remove</button>
+                    </form>
+                </div>
+            {% endfor %}
+
+            <div class="total">
+                Total: ₹{{ total }}
+            </div>
+
+            <a href="{% url 'checkout' %}" class="checkout-btn">
+                💖 Proceed to Checkout
+            </a>
+
+        {% else %}
+
+            <div class="item">
+                <h3>Your cart is empty!</h3>
+                <p>Discover something wonderful at LAVENCART.</p>
+            </div>
+
+        {% endif %}
+
+        <a href="/" class="shop">Continue Shopping</a>
+
+    </div>
+
+</body>
+</html>

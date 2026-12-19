@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+{% block title %}Chat with @{{ other_user.username }} | FRNDING{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h1>✦ @{{ other_user.username }}</h1>
+    <p class="form-subtitle">A little space for the two of you 💗</p>
+
+    <div class="chat-messages" id="chat-messages">
+        {% for message in chat_messages %}
+        <div class="request-item">
+            <div>
+                <strong>
+                    {% if message.sender == request.user %}You{% else %}@{{ message.sender.username }}{% endif %}
+                </strong>
+                <p>{{ message.content }}</p>
+                <small>{{ message.created_at|date:"M d, g:i A" }}</small>
+                {% if message.sender == request.user and message.is_read %}
+                    <small> · Seen</small>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+            <p class="muted">Send your first message! ✨</p>
+        {% endfor %}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="content" maxlength="2000" rows="2" placeholder="Write a message..." required></textarea>
+        <button type="submit" class="primary-btn">Send ✦</button>
+    </form>
+
+    <a href="{% url 'inbox' %}">← Back to Inbox</a>
+</section>
+
+<script>
+const chatBox = document.getElementById('chat-messages');
+chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+{% endblock %}

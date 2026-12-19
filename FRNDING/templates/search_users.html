@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Find People | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <div class="form-icon">✦</div>
+    <h1>Find Your People</h1>
+    <p class="form-subtitle">Every connection starts somewhere.</p>
+
+    {% if query %}
+        <p>Results for <strong>{{ query }}</strong></p>
+
+        {% for person in results %}
+            <div class="search-result">
+                <div>
+                    <a href="{% url 'profile' person.username %}">
+                        <strong>✦ @{{ person.username }}</strong>
+                    </a>
+                </div>
+                <a href="{% url 'profile' person.username %}"
+                   class="primary-btn">
+                    View Profile
+                </a>
+            </div>
+        {% empty %}
+            <p class="muted">No users found. Try another username!</p>
+        {% endfor %}
+    {% else %}
+        <p class="muted">Search for someone by username.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

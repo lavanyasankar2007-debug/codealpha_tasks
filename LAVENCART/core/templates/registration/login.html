@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | LAVENCART</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background: #FFF8F5;
+            color: #513B4A;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 8px 30px rgba(255,117,168,0.15);
+        }
+
+        .logo {
+            text-align: center;
+            color: #E84F91;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #9B8291;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #EADCE4;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #FF75A8;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #FF75A8;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #E84F91;
+        }
+
+        .error {
+            color: #D93656;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        a {
+            color: #E84F91;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+
+        <div class="logo">LAVENCART</div>
+        <p class="tagline">Your World of Wonderful Finds.</p>
+
+        <h2>Welcome Back! 💗</h2>
+
+        {% if form.errors %}
+            <p class="error">Invalid username or password. Please try again.</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="id_username">Username</label>
+            <input type="text" name="username" id="id_username"
+                   placeholder="Enter your username" required autofocus>
+
+            <label for="id_password">Password</label>
+            <input type="password" name="password" id="id_password"
+                   placeholder="Enter your password" required>
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="register-link">
+            New to LAVENCART? <a href="/register/">Create an account</a>
+        </p>
+
+    </div>
+</body>
+</html>

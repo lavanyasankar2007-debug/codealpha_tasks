@@ -1,0 +1,198 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Inner Circle | FRNDING{% endblock %}
+
+{% block content %}
+
+<section class="form-card">
+
+    <div class="form-icon">✦</div>
+
+    <h1>My Inner Circle</h1>
+
+    <p class="form-subtitle">
+        Your closest people, your little universe. 💗
+    </p>
+
+    <!-- ADD FOLLOWERS TO INNER CIRCLE -->
+
+    <form method="POST" id="inner-circle-form">
+        {% csrf_token %}
+
+        <div class="nav-search-wrap inner-search-wrap">
+
+            <input
+                type="text"
+                id="inner-search-input"
+                placeholder="Find your followers..."
+                data-suggestions-url="{% url 'inner_circle_suggestions' %}"
+                autocomplete="off"
+                required
+            >
+
+            <input
+                type="hidden"
+                name="username"
+                id="selected-username"
+            >
+
+            <div
+                id="inner-search-suggestions"
+                class="search-suggestions"
+                hidden
+            ></div>
+
+        </div>
+
+        <button type="submit" class="primary-btn">
+            + Add to Inner Circle
+        </button>
+
+    </form>
+
+    <!-- INNER CIRCLE MEMBERS -->
+
+    <h3>Your Inner Circle ✦</h3>
+
+    {% for item in inner_friends %}
+
+        <div class="request-item">
+
+            <a href="{% url 'profile' item.friend.username %}">
+                @{{ item.friend.username }}
+            </a>
+
+            <form
+                method="POST"
+                action="{% url 'remove_inner_friend' item.friend.id %}"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="reject-btn"
+                >
+                    Remove ✕
+                </button>
+
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <p class="muted">
+            Your Inner Circle is waiting for its first star! ✨
+        </p>
+
+    {% endfor %}
+
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const input = document.getElementById('inner-search-input');
+    const selected = document.getElementById('selected-username');
+    const suggestions = document.getElementById('inner-search-suggestions');
+    const addForm = document.getElementById('inner-circle-form');
+
+    let latestRequest = 0;
+
+    // LIVE FOLLOWER SEARCH
+
+    input.addEventListener('input', async function () {
+
+        const query = input.value.trim();
+
+        selected.value = '';
+
+        const requestNumber = ++latestRequest;
+
+        suggestions.replaceChildren();
+
+        if (!query) {
+            suggestions.hidden = true;
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                `${input.dataset.suggestionsUrl}?q=${encodeURIComponent(query)}`
+            );
+
+            if (!response.ok) {
+                throw new Error('Search failed');
+            }
+
+            const data = await response.json();
+
+            if (requestNumber !== latestRequest) {
+                return;
+            }
+
+            if (data.results.length === 0) {
+
+                const empty = document.createElement('div');
+
+                empty.className = 'no-results';
+                empty.textContent = 'No accepted followers found ✦';
+
+                suggestions.appendChild(empty);
+
+            } else {
+
+                data.results.forEach(function (person) {
+
+                    const option = document.createElement('button');
+
+                    option.type = 'button';
+                    option.className = 'suggestion-option';
+                    option.textContent = '✦ @' + person.username;
+
+                    option.addEventListener('click', function () {
+
+                        input.value = '@' + person.username;
+                        selected.value = person.username;
+
+                        suggestions.hidden = true;
+
+                    });
+
+                    suggestions.appendChild(option);
+
+                });
+
+            }
+
+            suggestions.hidden = false;
+
+        } catch (error) {
+
+            console.error('Inner Circle search error:', error);
+            suggestions.hidden = true;
+
+        }
+
+    });
+
+    // VALIDATE ADD FORM
+
+    addForm.addEventListener('submit', function (event) {
+
+        if (!selected.value) {
+
+            event.preventDefault();
+
+            alert('Please select an accepted follower from the suggestions.');
+
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Follow Requests | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <div class="form-icon">✦</div>
+    <h1>Follow Requests</h1>
+    <p class="form-subtitle">People who want to join your universe.</p>
+
+    {% for item in follow_requests %}
+
+        <div class="request-item">
+            <strong>
+                <a href="{% url 'profile' item.follower.username %}">
+                    @{{ item.follower.username }}
+                </a>
+            </strong>
+
+            <div class="request-actions">
+
+                {% if item.status == 'pending' %}
+
+                    <form method="POST"
+                          action="{% url 'respond_follow_request' item.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="accept">
+                        <button type="submit" class="primary-btn">
+                            Accept
+                        </button>
+                    </form>
+
+                    <form method="POST"
+                          action="{% url 'respond_follow_request' item.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="reject">
+                        <button type="submit" class="reject-btn">
+                            Reject
+                        </button>
+                    </form>
+
+                {% elif item.follow_back_status == 'accepted' %}
+
+                    <button class="secondary-btn" disabled>
+                        Following ✓
+                    </button>
+
+                {% elif item.follow_back_status == 'pending' %}
+
+                    <button class="secondary-btn" disabled>
+                        Request Sent
+                    </button>
+
+                {% else %}
+
+                    <form method="POST"
+                          action="{% url 'follow_back_request' item.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="primary-btn">
+                            Follow Back ✦
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+    {% empty %}
+        <p class="muted">No follow requests right now. ✦</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

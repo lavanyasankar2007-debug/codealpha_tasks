@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Story Viewers | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <div class="form-icon">👀</div>
+
+    <h1>Story Viewers</h1>
+
+    <p class="form-subtitle">
+        People who viewed your little moment. 💗
+    </p>
+
+    {% for item in viewers %}
+
+        <div class="request-item">
+
+            <strong>
+                <a href="{% url 'profile' item.viewer.username %}">
+                    @{{ item.viewer.username }}
+                </a>
+            </strong>
+
+            <p class="muted">
+                Viewed {{ item.viewed_at|timesince }} ago
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="muted">
+            Nobody has viewed this story yet. ✨
+        </p>
+
+    {% endfor %}
+
+    <a href="{% url 'stories' %}" class="primary-btn">
+        Back to Stories
+    </a>
+
+</div>
+
+{% endblock %}

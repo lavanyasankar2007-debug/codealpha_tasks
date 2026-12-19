@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Story | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card story-view-card">
+
+    <div class="form-icon">✦</div>
+
+    <h2>
+        @{{ story.author.username }}
+    </h2>
+
+    <p class="muted">
+        {{ story.created_at|timesince }} ago
+    </p>
+
+    {% if story.image %}
+        <img
+            src="{{ story.image.url }}"
+            alt="Story by {{ story.author.username }}"
+            style="width:100%; max-height:500px; object-fit:contain; border-radius:18px; margin:15px 0;"
+        >
+    {% endif %}
+
+    {% if story.text %}
+        <p>{{ story.text }}</p>
+    {% endif %}
+
+    {% if story.author == request.user %}
+        <a href="{% url 'story_viewers' story.id %}"
+           class="secondary-btn">
+            👀 Viewers ({{ story.views.count }})
+        </a>
+    {% endif %}
+
+    <a href="{% url 'stories' %}" class="primary-btn">
+        Back to Stories
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Stories | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <div class="form-icon">✦</div>
+    <h1>FRNDING Stories</h1>
+    <p class="form-subtitle">
+        Little moments, shared with your universe. 💗
+    </p>
+
+    <a href="{% url 'create_story' %}" class="primary-btn">
+        + Create Story
+    </a>
+
+    <div class="story-list">
+
+        {% for story in stories %}
+            <div class="request-item">
+
+                <strong>
+                    @{{ story.author.username }}
+                </strong>
+
+                <p class="muted">
+                    {{ story.created_at|timesince }} ago
+                </p>
+
+                {% if story.image %}
+                    <img
+                        src="{{ story.image.url }}"
+                        alt="Story image"
+                        style="width:100%; max-height:350px; object-fit:cover; border-radius:15px;"
+                    >
+                {% endif %}
+
+                {% if story.text %}
+                    <p>{{ story.text }}</p>
+                {% endif %}
+
+                <a href="{% url 'view_story' story.id %}"
+                   class="secondary-btn">
+                    View Story ✦
+                </a>
+
+                {% if story.author == request.user %}
+                    <a href="{% url 'story_viewers' story.id %}"
+                       class="secondary-btn">
+                        Viewers ({{ story.views.count }})
+                    </a>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+            <p class="muted">
+                No stories yet. Be the first to share a moment! ✨
+            </p>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

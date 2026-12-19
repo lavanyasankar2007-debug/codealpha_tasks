@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Ripples | FRNDING{% endblock %}
+
+{% block content %}
+
+<section class="feed-container">
+
+    <div class="page-header">
+        <h1>↗ My Ripples</h1>
+        <p>Your collection of moments you've shared again. ✦</p>
+    </div>
+
+    {% for ripple in ripples %}
+        <article class="post-card">
+
+            <div class="post-header">
+                <strong>@{{ ripple.post.author.username }}</strong>
+                <span>↗ Rippled by you</span>
+            </div>
+
+            {% if ripple.message %}
+                <p>{{ ripple.message }}</p>
+            {% endif %}
+
+            <div class="ripple-original-post">
+
+                {% if ripple.post.vibe %}
+                    <span class="vibe-tag">
+                        {{ ripple.post.get_vibe_display }}
+                    </span>
+                {% endif %}
+
+                {% if ripple.post.caption %}
+                    <p>{{ ripple.post.caption }}</p>
+                {% endif %}
+
+                {% if ripple.post.image %}
+                    <img
+                        src="{{ ripple.post.image.url }}"
+                        alt="Original rippled post"
+                        class="feed-image"
+                    >
+                {% endif %}
+                {% if ripple.poll_data %}
+                     <div class="poll-card">
+                         <h3>{{ ripple.poll_data.question }}</h3>
+
+                         {% for option in ripple.poll_data.options %}
+                            <div class="poll-option">
+                               <span>{{ option.text }}</span>
+                               <span>{{ option.count }} votes</span>
+                            </div>
+                         {% endfor %}
+
+                        <small>
+                             Total votes: {{ ripple.poll_data.total_votes }}
+                        </small>
+                    </div>
+                {% endif %}
+
+                {% if not ripple.post.caption and not ripple.post.image and not ripple.post.vibe %}
+                    <p>This original post has no text or image.</p>
+                {% endif %}
+
+            </div>
+
+            <div class="post-footer">
+                <small>
+                    Rippled on {{ ripple.created_at|date:"M d, Y" }}
+                </small>
+            </div>
+
+        </article>
+
+    {% empty %}
+        <div class="empty-state">
+            <h2>No Ripples Yet ✦</h2>
+            <p>When you ripple a post, it will appear here.</p>
+        </div>
+    {% endfor %}
+
+</section>
+
+{% endblock %}

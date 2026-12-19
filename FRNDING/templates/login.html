@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <div class="form-icon">♡</div>
+    <h1>Welcome back!</h1>
+    <p class="form-subtitle">We saved you a little space.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="primary-btn full-btn">
+            Login
+        </button>
+    </form>
+
+    <p class="form-bottom">
+        New to FRNDING?
+        <a href="{% url 'register' %}">Create an account</a>
+    </p>
+</div>
+
+{% endblock %}

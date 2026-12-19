@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}My Keeps | FRNDING{% endblock %}
+
+{% block content %}
+
+<section class="feed-heading">
+    <div>
+        <span class="eyebrow">YOUR PRIVATE COLLECTION ✦</span>
+        <h1>My Keeps ☆</h1>
+        <p>All the moments you wanted to remember.</p>
+    </div>
+</section>
+
+<div class="feed-container">
+
+    {% for saved in saved_posts %}
+        <article class="feed-post">
+
+            <div class="feed-author">
+                <a href="{% url 'profile' saved.post.author.username %}">
+                    ✦ @{{ saved.post.author.username }}
+                </a>
+                <small>Saved {{ saved.saved_at|date:"M d, Y" }}</small>
+            </div>
+
+            {% if saved.post.vibe %}
+                <span class="vibe-tag">
+                    {{ saved.post.get_vibe_display }}
+                </span>
+            {% endif %}
+
+            <p class="feed-caption">{{ saved.post.caption }}</p>
+
+            {% if saved.post.image %}
+                <img src="{{ saved.post.image.url }}"
+                     alt="Saved post"
+                     class="feed-image">
+            {% endif %}
+
+            <form method="POST"
+                  action="{% url 'toggle_keep' saved.post.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="keeps">
+                <button type="submit" class="action-btn">
+                    Remove from Keeps
+                </button>
+            </form>
+
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <span>☆</span>
+            <h3>Your Keeps collection is empty</h3>
+            <p>Save a post from your feed to find it here.</p>
+            <a href="{% url 'feed' %}" class="primary-btn">
+                Explore Feed
+            </a>
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

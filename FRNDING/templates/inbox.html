@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+{% block title %}StarChat | FRNDING{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <div class="form-icon">✦</div>
+    <h1>StarChat</h1>
+    <p class="form-subtitle">Your little corner of conversations 💗</p>
+
+    {% for item in conversations %}
+    <a href="{% url 'chat_view' item.user.username %}" class="request-item">
+        <div>
+            <strong>@{{ item.user.username }}</strong>
+            <p>{{ item.last_message.content|truncatechars:45 }}</p>
+        </div>
+        {% if item.unread %}
+            <span class="memory-vibe">{{ item.unread }} new</span>
+        {% endif %}
+    </a>
+    {% empty %}
+        <p class="muted">No conversations yet. Visit a friend's profile to start chatting! ✨</p>
+    {% endfor %}
+</section>
+{% endblock %}

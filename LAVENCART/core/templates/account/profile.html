@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Account | LAVENCART</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #FFF8F5;
+            color: #5A4050;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        h1 {
+            color: #B83F78;
+            text-align: center;
+        }
+
+        .info {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #F2C5D9;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #FF75A8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .orders {
+            display: block;
+            margin-top: 25px;
+            color: #B83F78;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #B83F78;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>My Account 💗</h1>
+
+    <div class="info">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>First Name</label>
+        <input type="text" name="first_name"
+               value="{{ user.first_name }}">
+
+        <label>Last Name</label>
+        <input type="text" name="last_name"
+               value="{{ user.last_name }}">
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               value="{{ user.email }}">
+
+        <button type="submit">Save Changes ✨</button>
+    </form>
+
+    <a href="{% url 'my_orders' %}" class="orders">📦 My Orders</a>
+    <a href="/" class="back">← Back to Shopping</a>
+</div>
+
+</body>
+</html>

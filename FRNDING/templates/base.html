@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ site_theme }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FRNDING{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'home' %}" class="brand">✦ FRNDING</a>
+
+    <div class="nav-links">
+
+        <div class="nav-search-wrap">
+            <form method="GET" action="{% url 'search_users' %}" class="nav-search">
+                <input
+                    type="text"
+                    id="user-search-input"
+                    name="q"
+                    placeholder="Find your people..."
+                    data-suggestions-url="{% url 'user_suggestions' %}"
+                    autocomplete="off"
+                    required>
+                <button type="submit">⌕</button>
+            </form>
+
+            <div id="user-search-suggestions"
+                 class="search-suggestions" hidden>
+            </div>
+        </div>
+
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'feed' %}">Feed</a>
+
+            <div class="nav-dropdown">
+                <button type="button" class="nav-dropdown-btn">
+                    Explore ▾
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="{% url 'manage_inner_circle' %}">✦ Inner Circle</a>
+                    <a href="{% url 'keeps' %}">☆ Keeps</a>
+                    <a href="{% url 'stories' %}">✦ Stories</a>
+                    <a href="{% url 'memory_lane' %}">✦ Memory Lane</a>
+                    <a href="{% url 'my_ripples' %}">↗ My Ripples</a>
+                </div>
+            </div>
+
+            <a href="{% url 'inbox' %}">✉ StarChat</a>
+
+            <div class="nav-dropdown">
+                <button type="button" class="nav-dropdown-btn">
+                    More ▾
+                </button>
+                <div class="nav-dropdown-menu">
+                    <a href="{% url 'notifications' %}">🔔 Notifications</a>
+                    <a href="{% url 'edit_profile' %}">⚙ Settings</a>
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-logout">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <a href="{% url 'profile' user.username %}">My Profile</a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}" class="nav-signup">
+                Join FRNDING
+            </a>
+
+        {% endif %}
+    </div>
+</nav>
+
+
+    <main class="main-container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>✦ FRNDING — Your universe. Your people. ✦</p>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // NAVBAR SEARCH
+    const input = document.getElementById('user-search-input');
+    const suggestions = document.getElementById(
+        'user-search-suggestions'
+    );
+    const wrapper = document.querySelector('.nav-search-wrap');
+
+    if (input && suggestions && wrapper) {
+
+        let latestRequest = 0;
+
+        input.addEventListener('input', async function () {
+
+            const query = input.value.trim();
+            const requestNumber = ++latestRequest;
+
+            suggestions.replaceChildren();
+
+            if (!query) {
+                suggestions.hidden = true;
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `${input.dataset.suggestionsUrl}?q=${encodeURIComponent(query)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error('Search failed');
+                }
+
+                const data = await response.json();
+
+                if (requestNumber !== latestRequest) {
+                    return;
+                }
+
+                if (data.results.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'no-results';
+                    empty.textContent = 'No users found ✦';
+                    suggestions.appendChild(empty);
+                } else {
+                    data.results.forEach(function (person) {
+                        const link = document.createElement('a');
+                        link.href = person.url;
+                        link.textContent = '✦ @' + person.username;
+                        suggestions.appendChild(link);
+                    });
+                }
+
+                suggestions.hidden = false;
+
+            } catch (error) {
+                suggestions.hidden = true;
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!wrapper.contains(event.target)) {
+                suggestions.hidden = true;
+            }
+        });
+
+        input.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                suggestions.hidden = true;
+            }
+        });
+    }
+
+    // NAVBAR DROPDOWNS
+    document.querySelectorAll('.nav-dropdown-btn').forEach(function(button) {
+
+        button.addEventListener('click', function(event) {
+            event.stopPropagation();
+
+            const currentDropdown = button.closest('.nav-dropdown');
+
+            document.querySelectorAll('.nav-dropdown').forEach(function(dropdown) {
+                if (dropdown !== currentDropdown) {
+                    dropdown.classList.remove('open');
+                }
+            });
+
+            currentDropdown.classList.toggle('open');
+        });
+
+    });
+
+    // CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
+    document.addEventListener('click', function() {
+        document.querySelectorAll('.nav-dropdown').forEach(function(dropdown) {
+            dropdown.classList.remove('open');
+        });
+    });
+
+});
+</script>

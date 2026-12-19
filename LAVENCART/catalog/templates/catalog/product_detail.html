@@ -1,0 +1,90 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }} | LAVENCART</title>
+    <style>
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background: #FFF8F5;
+            color: #513B4A;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            display: flex;
+            gap: 35px;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(200,120,160,0.12);
+        }
+        img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        h1 { color: #B83F78; }
+        .price {
+            font-size: 25px;
+            font-weight: bold;
+            color: #E84F91;
+        }
+        .back {
+            color: #E84F91;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        @media(max-width:650px) {
+            .container { flex-direction: column; }
+            img { max-width: 100%; }
+        }
+        .cart-btn {
+    display: inline-block;
+    background: #FF75A8;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.cart-btn:hover {
+    background: #E84F91;
+}
+    </style>
+</head>
+<body>
+    <a href="/" class="back">← Back to LAVENCART</a>
+
+    <div class="container">
+        <div>
+            {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            {% else %}
+                <div style="font-size:100px;">🛍️</div>
+            {% endif %}
+        </div>
+
+        <div>
+            <h1>{{ product.name }}</h1>
+            <p>{{ product.description }}</p>
+            <p class="price">₹{{ product.price }}</p>
+            <p>Category: {{ product.category }}</p>
+            <p>Available stock: {{ product.stock }}</p>
+              <form method="post" action="{% url 'add_to_cart' product.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="cart-btn">
+        🛒 Add to Cart
+    </button>
+</form>
+        </div>
+    </div>
+</body>
+</html>

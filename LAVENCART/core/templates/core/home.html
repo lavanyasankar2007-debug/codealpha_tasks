@@ -1,0 +1,395 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAVENCART | Your World of Wonderful Finds</title>
+       <style>
+    .view-details {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 20px;
+        background: #FF75A8;
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+
+    .view-details:hover {
+        background: #E84F91;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Trebuchet MS', sans-serif;
+        background: #FFF8F5;
+        color: #513B4A;
+    }
+
+    header {
+        background: #FFFFFF;
+        padding: 20px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 15px rgba(255,117,168,0.12);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .logo {
+        font-size: 28px;
+        font-weight: bold;
+        color: #E84F91;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #72566B;
+        margin-left: 25px;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        color: #E84F91;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #FFDCEB, #E9DFFF, #D8F5EF);
+        padding: 85px 7%;
+        text-align: center;
+        border-radius: 0 0 45px 45px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+        color: #B83F78;
+        margin-bottom: 18px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        margin-bottom: 28px;
+    }
+
+    .hero button {
+        background: #FF75A8;
+        color: white;
+        border: none;
+        padding: 14px 30px;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .hero button:hover {
+        background: #E84F91;
+        transform: translateY(-2px);
+    }
+
+    .section {
+        padding: 55px 7%;
+    }
+
+    .section h2 {
+        color: #B83F78;
+        font-size: 30px;
+        margin-bottom: 28px;
+    }
+
+    .category-grid, .product-grid, .products,.features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 22px;
+    }
+
+    .category, .product, .feature {
+        background: white;
+        padding: 25px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 5px 18px rgba(200,120,160,0.10);
+        transition: 0.3s;
+    }
+
+    .category:hover, .product:hover, .feature:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(200,120,160,0.18);
+    }
+
+    .category {
+    background: #FCE4EF;
+    font-weight: bold;
+    text-decoration: none;
+    color: #B83F78;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 150px;
+    cursor: pointer;
+}
+
+.category span {
+    font-size: 38px;
+    display: block;
+    line-height: 1;
+}
+
+.category h3 {
+    margin: 0;
+    color: #B83F78;
+}
+    .product-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 12px;
+}
+
+    .product h3 {
+        color: #B83F78;
+        margin: 12px 0;
+    }
+
+    .product p {
+        margin: 8px 0;
+    }
+
+    .product button {
+        background: #B9A0F5;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .feature {
+        background: #E7F8F3;
+    }
+
+    footer {
+        background: #513B4A;
+        color: white;
+        text-align: center;
+        padding: 25px;
+        border-radius: 30px 30px 0 0;
+    }
+
+    @media (max-width: 700px) {
+        header {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        nav a {
+            margin: 0 7px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+        }
+    }
+
+.search-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 25px 20px;
+    box-sizing: border-box;
+}
+
+.search-form {
+    display: flex;
+    width: 100%;
+    max-width: 650px;
+    gap: 10px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #F7B5CE;
+    border-radius: 30px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-form button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #FF75A8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
+    .search-form {
+        flex-direction: column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">LAVENCART</div>
+       
+
+<nav>
+    <a href="/">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="/cart/">🛒 Cart</a>
+    <a href="/wishlist/">💗 Wishlist</a>
+{% if user.is_authenticated %}
+    <a href="{% url 'profile' %}">👤 My Account</a>
+
+    <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+{% else %}
+    <a href="/accounts/login/">Login</a>
+    <a href="/register/">Register</a>
+{% endif %}
+    
+</nav>
+    </header>
+
+    <section class="hero">
+        <h1>Everything You Love.<br>All in One Place.</h1>
+        <p>
+            Discover fashion, technology, beauty and more.
+            Enjoy a smarter and simpler shopping experience
+            with LAVENCART.
+        </p>
+        <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            Explore Products
+        </button>
+    </section>
+
+
+<div class="search-container">
+    <form method="GET" action="{% url 'home' %}" class="search-form">
+        <input
+            type="text"
+            name="q"
+            id="searchInput"
+            placeholder="Search your favourite finds..."
+            value="{{ search_query }}"
+        >
+        <button type="submit">🔍 Search</button>
+    </form>
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+
+    searchInput.addEventListener("input", function () {
+        if (this.value.trim() === "" && window.location.search.includes("q=")) {
+            window.location.href = "/";
+        }
+    });
+</script>
+
+{% if not search_query %}   
+<section class="section" id="categories">
+    <h2>Explore Categories</h2>
+
+    <div class="categories">
+        <a href="/?category=Fashion#products" class="category" style="text-decoration: none; color: inherit;">
+            <span>👗</span>
+            <h3>Fashion</h3>
+        </a>
+
+        <a href="/?category=Electronics#products" class="category" style="text-decoration: none; color: inherit;">
+            <span>💻</span>
+            <h3>Electronics</h3>
+        </a>
+
+        <a href="/?category=Beauty#products" class="category" style="text-decoration: none; color: inherit;">
+            <span>💄</span>
+            <h3>Beauty</h3>
+        </a>
+
+        <a href="/?category=Home%20%26%20Living#products" class="category" style="text-decoration: none; color: inherit;">
+            <span>🏠</span>
+            <h3>Home &amp; Living</h3>
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<section class="section" id="products">
+    {% if search_query %}
+    <h2>Search Results for "{{ search_query }}" 🔍</h2>
+{% else %}
+    <h2>Featured Products ✨</h2>
+{% endif %}
+    {% if selected_category and not search_query %}
+    <p>Showing: {{ selected_category }}</p>
+    <a href="/#products">View All Products</a>
+{% endif %}
+
+    <div class="products">
+        {% for product in products %}
+        <div class="product">
+
+            {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+            {% else %}
+                <div class="emoji">🛍️</div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'wishlist_add' product.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="wishlist-btn">
+                    💗 Add to Wishlist
+                </button>
+            </form>
+
+            <h3>{{ product.name }}</h3>
+            <p>₹{{ product.price }}</p>
+            <p>{{ product.description }}</p>
+            <p>Available: {{ product.stock }}</p>
+
+            <a href="{% url 'product_detail' product.pk %}" class="view-details">
+                View Details →
+            </a>
+
+        </div>
+        {% empty %}
+            <p>No products available yet. Check back soon! 💗</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+
+
+
+    <footer>
+        <p>© 2026 LAVENCART. All Rights Reserved.</p>
+        <p>Your World of Wonderful Finds.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile Settings | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <div class="form-icon">✿</div>
+    <h1>Profile Settings</h1>
+    <p class="form-subtitle">Make your space feel like you.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="primary-btn full-btn">
+            Save Changes
+        </button>
+    </form>
+
+    <a href="{% url 'profile' user.username %}" class="back-link">
+        ← Back to profile
+    </a>
+</div>
+
+{% endblock %}

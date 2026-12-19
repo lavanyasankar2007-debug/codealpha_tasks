@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="profile-container">
+
+    <h2>{{ heading }} ✦</h2>
+    <p>Connections of @{{ profile_user.username }}</p>
+
+    {% for person in people %}
+        <div class="connection-item">
+            <a href="{% url 'profile' person.username %}">
+                @{{ person.username }}
+            </a>
+        </div>
+    {% empty %}
+        <p>No {{ heading|lower }} yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'profile' profile_user.username %}" class="secondary-btn">
+        Back to Profile
+    </a>
+
+</section>
+
+{% endblock %}

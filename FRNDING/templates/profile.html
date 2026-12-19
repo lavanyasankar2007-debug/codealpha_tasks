@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}@{{ profile_user.username }} | FRNDING{% endblock %}
+
+{% block content %}
+
+<section class="profile-card">
+
+    <div class="profile-avatar">
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}" alt="Profile picture">
+        {% else %}
+            ✦
+        {% endif %}
+    </div>
+
+    <h1>@{{ profile_user.username }}</h1>
+
+    {% if profile.bio %}
+        <p>{{ profile.bio }}</p>
+    {% else %}
+        <p class="muted">No bio added yet.</p>
+    {% endif %}
+
+    <div class="profile-stats">
+    <div>
+        <strong>{{ posts|length }}</strong>
+        <span>Posts</span>
+    </div>
+
+    <a href="{% url 'followers_list' profile_user.username %}">
+        <strong>{{ followers_count }}</strong>
+        <span>Followers</span>
+    </a>
+
+    <a href="{% url 'following_list' profile_user.username %}">
+        <strong>{{ following_count }}</strong>
+        <span>Following</span>
+    </a>
+    </div>
+
+    <p class="profile-details">
+        {% if profile.is_private %}🔒 Private account{% else %}✦ Public account{% endif %}
+    </p>
+
+    {% if is_owner %}
+
+        <a href="{% url 'edit_profile' %}" class="primary-btn">
+            Edit Profile
+        </a>
+
+        <a href="{% url 'follow_requests' %}" class="secondary-btn">
+            Follow Requests
+        </a>
+
+    {% else %}
+
+        <form method="POST"
+              action="{% url 'toggle_follow' profile_user.username %}">
+            {% csrf_token %}
+
+            <button type="submit" class="primary-btn">
+                {% if is_following %}
+                    Unfollow
+                {% elif has_pending_request %}
+                    Cancel Request
+                {% elif follows_you %}
+                    Follow Back ✦
+                {% elif profile.is_private %}
+                    Request to Follow
+                {% else %}
+                    Follow
+                {% endif %}
+            </button>
+        </form>
+
+    {% endif %}
+        {% if not is_owner %}
+        <a href="{% url 'chat_view' profile_user.username %}"
+           class="secondary-btn">
+            ✉ Message
+        </a>
+    {% endif %}
+
+    {% if not can_view_profile %}
+
+        <div class="private-notice">
+            <h3>🔒 This account is private</h3>
+            <p>Send a follow request to see their posts.</p>
+        </div>
+
+    {% else %}
+
+        <h2 class="profile-post-heading">Posts ✦</h2>
+
+        <div class="post-grid">
+            {% for post in posts %}
+                <article class="post-card">
+
+                    {% if post.image %}
+                        <img src="{{ post.image.url }}"
+                             alt="Post image"
+                             class="post-image">
+                    {% endif %}
+
+                    <div class="post-content">
+
+                        {% if post.vibe %}
+                            <span class="vibe-tag">
+                                {{ post.get_vibe_display }}
+                            </span>
+                        {% endif %}
+
+                        <p>{{ post.caption }}</p>
+
+                        <small>{{ post.created_at|date:"M d, Y" }}</small>
+
+                    </div>
+                </article>
+            {% empty %}
+                <p class="muted">No posts yet. Let's make some memories!</p>
+            {% endfor %}
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Story | FRNDING{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <div class="form-icon">✦</div>
+
+    <h1>Create a Story</h1>
+
+    <p class="form-subtitle">
+        Share a little moment with your universe. 💗
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="story-text">Your Story</label>
+        <textarea
+            id="story-text"
+            name="text"
+            rows="5"
+            maxlength="300"
+            placeholder="What's happening in your world?"
+        ></textarea>
+
+        <label for="story-image">Add an Image</label>
+        <input
+            type="file"
+            id="story-image"
+            name="image"
+            accept="image/*"
+        >
+
+        <label for="story-audience">Who can view this story?</label>
+        <select id="story-audience" name="audience">
+            <option value="everyone">Everyone</option>
+            <option value="followers">Followers</option>
+            <option value="inner_circle">Inner Circle</option>
+        </select>
+
+        <button type="submit" class="primary-btn">
+            Share Story ✨
+        </button>
+
+    </form>
+
+    <a href="{% url 'stories' %}" class="secondary-btn">
+        Cancel
+    </a>
+
+</div>
+
+{% endblock %}
